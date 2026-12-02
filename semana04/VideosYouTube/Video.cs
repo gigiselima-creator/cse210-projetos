@@ -1,31 +1,47 @@
+using System.Collections.Generic;
+
 public class Video
 {
-    public string Titulo { get; private set; }
-    public string Autor { get; private set; }
-    public int Duracao { get; private set; }
+    private string _titulo;
+    private string _autor;
+    private int _duracao;
+    private List<Comentario> _comentarios;
 
-    private List<Comentario> comentarios;
+    public string Titulo
+    {
+        get { return _titulo; }
+    }
+
+    public string Autor
+    {
+        get { return _autor; }
+    }
+
+    public int Duracao
+    {
+        get { return _duracao; }
+    }
 
     public Video(string titulo, string autor, int duracao)
     {
-        Titulo = titulo;
-        Autor = autor;
-        Duracao = duracao;
-        comentarios = new List<Comentario>();
+        _titulo = titulo;
+        _autor = autor;
+        _duracao = duracao;
+        _comentarios = new List<Comentario>();
     }
 
     public void AdicionarComentario(Comentario comentario)
     {
-        comentarios.Add(comentario);
+        _comentarios.Add(comentario);
     }
 
     public int ObterQuantidadeComentarios()
     {
-        return comentarios.Count;
+        return _comentarios.Count;
     }
 
     public List<Comentario> ObterComentarios()
     {
-        return comentarios;
+        return _comentarios;
     }
 }

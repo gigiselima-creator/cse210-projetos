@@ -1,11 +1,21 @@
 public class Comentario
 {
-    public string NomePessoa { get; private set; }
-    public string Texto { get; private set; }
+    private string _nomePessoa;
+    private string _texto;
+
+    public string NomePessoa
+    {
+        get { return _nomePessoa; }
+    }
+
+    public string Texto
+    {
+        get { return _texto; }
+    }
 
     public Comentario(string nomePessoa, string texto)
     {
-        NomePessoa = nomePessoa;
-        Texto = texto;
+        _nomePessoa = nomePessoa;
+        _texto = texto;
     }
 }
